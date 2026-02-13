@@ -1,0 +1,645 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: black;
+    font-family: Arial, sans-serif;
+}
+
+/* --- ENCABEZADO --- */
+.header {
+    background-color: black;
+    color: white;
+    padding: 30px 40px;
+    border-bottom: 1px solid #333;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    margin-top: -5px;
+}
+
+.logo {
+    font-family: 'Times New Roman', serif;
+    font-style: italic;
+    font-size: 3.5rem;
+    margin-bottom: 15px;
+}
+
+.menu {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+}
+
+.menu a {
+    text-decoration: none;
+    color: #ccc;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.menu a:hover {
+    color: white;
+}
+
+.icon {
+    color: white;
+    opacity: 0.8;
+    cursor: pointer;
+    padding-top: 15px;
+}
+
+.icon:hover {
+    opacity: 1;
+}
+
+/* --- Grid, Cards, Botones --- */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 40px;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 10px;
+}
+
+.card {
+    background-color: white;
+    text-align: left;
+    cursor: pointer;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+}
+
+.card img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    display: block;
+}
+
+.card h3 {
+    font-size: 1.2rem;
+    margin: 15px 0 5px 0;
+    padding: 0 15px;
+    font-family: 'Times New Roman', serif;
+}
+
+.card p {
+    color: #666;
+    font-size: 0.9rem;
+    padding: 0 15px 20px 15px;
+    line-height: 1.4;
+}
+
+.boton-container {
+    margin-top: 70px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 15px 40px;
+    background-color: black;
+    color: white;
+    text-decoration: none;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    border: 1px solid black;
+}
+
+.btn:hover {
+    background-color: white;
+    color: black;
+    cursor: pointer;
+}
+
+/* --- TÍTULOS Y SECCIONES --- */
+.destacados, .titulo-seccion, .tienda-info {
+    background-color: white;
+    padding: 80px 20px;
+    text-align: center;
+}
+
+.tienda-info {
+    background-color: #f4f4f4; 
+}
+
+.destacados h2, .titulo-seccion h2, .tienda-info h2 {
+    font-family: 'Times New Roman', serif;
+    font-size: 2.5rem;
+    font-style: italic;
+    margin-bottom: 10px;
+}
+
+.subtitulo, .titulo-seccion p {
+    color: gray;
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 50px;
+}
+
+.categoria-separador {
+    text-align: center;
+    margin: 80px 0 40px;
+    position: relative;
+}
+
+.categoria-separador h2 {
+    font-family: 'Times New Roman', serif;
+    font-size: 3rem;
+    font-style: italic;
+    color: #111;
+    display: inline-block;
+    padding: 0 20px;
+    background-color: white;
+    position: relative;
+    z-index: 2;
+}
+
+.categoria-separador::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 10%;
+    right: 10%;
+    height: 1px;
+    background-color: #ddd;
+    z-index: 1;
+}
+
+.categoria-separador p {
+    color: #666;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    margin-top: 10px;
+}
+
+/* --- BANNERS --- */
+.banner {
+    position: relative;
+    height: 85vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+}
+
+.banner img, .banner-item img, .img-fondo {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+    filter: brightness(0.5); 
+}
+
+.banner h1 {
+    position: relative;
+    z-index: 1;
+    font-size: 3rem;
+    font-family: 'Times New Roman', serif;
+    font-style: italic;
+    font-weight: normal;
+    margin-bottom: 20px;
+}
+
+.banner p {
+    position: relative;
+    z-index: 1;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+}
+
+.banner-html {
+    position: relative;
+    height: 500px;
+    margin-top: 60px;
+    overflow: hidden;
+}
+
+.img-fondo {
+    filter: brightness(0.8);
+}
+
+.texto-flotante {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    color: white;
+    border: 2px solid white;
+    padding: 30px 50px;
+    background-color: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(2px);
+}
+
+.texto-flotante h2 {
+    font-family: 'Times New Roman', serif;
+    font-style: italic;
+    font-size: 2rem;
+    margin-bottom: 5px;
+}
+
+.off {
+    font-size: 3.5rem;
+    font-weight: bold;
+    margin-bottom: 20px;
+    font-family: Arial, sans-serif;
+}
+
+.banner-triple {
+    display: flex;
+    height: 60vh;
+    width: 100%;
+}
+
+.banner-item {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+}
+
+.banner-item img {
+    position: static; 
+    filter: brightness(0.8);
+    transition: transform 0.5s ease;
+}
+
+.banner-item:hover img {
+    transform: scale(1.1);
+    filter: brightness(0.6);
+}
+
+.banner-texto {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: white;
+    font-family: 'Times New Roman', serif;
+    font-size: 1.5rem;
+    letter-spacing: 3px;
+    border-bottom: 2px solid white;
+    padding-bottom: 5px;
+}
+
+/* --- ESTILOS CONTACTO --- */
+.contacto-wrapper {
+    display: flex;
+    max-width: 1200px;
+    margin: 0 auto 60px auto;
+    background-color: #f9f9f9;
+    padding: 20px;
+}
+
+.mapa-container {
+    flex: 1;
+    height: 400px;
+    background-color: #ddd;
+}
+
+.info-texto {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-left: 50px;
+    text-align: left;
+}
+
+.info-texto h3 {
+    font-family: 'Times New Roman', serif;
+    font-size: 2rem;
+    margin-bottom: 20px;
+    letter-spacing: 2px;
+}
+
+.direccion {
+    font-size: 1.2rem;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.ciudad {
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.datos-contacto {
+    background-color: black;
+    color: white;
+    padding: 50px 20px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    text-align: center;
+}
+
+.dato-item h3 {
+    font-size: 0.9rem;
+    color: #888;
+    margin-bottom: 10px;
+    letter-spacing: 2px;
+}
+
+.dato-item p {
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.qr-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.qr-container img {
+    width: 100px;
+    height: 100px;
+    border: 2px solid white;
+    padding: 5px;
+}
+
+.qr-container span {
+    font-size: 0.8rem;
+    opacity: 0.7;
+    text-transform: uppercase;
+}
+
+.form-wrapper {
+    display: flex;
+    max-width: 1000px;
+    margin: 80px auto;
+    border: 1px solid #eee;
+}
+
+.form-image, .form-content {
+    flex: 1;
+}
+
+.form-image {
+    overflow: hidden;
+}
+
+.form-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.form-content {
+    padding: 50px;
+    background-color: white;
+}
+
+.form-content h2 {
+    font-family: 'Times New Roman', serif;
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+.form-content p {
+    color: #666;
+    margin-bottom: 30px;
+}
+
+.formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.input-group label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+    letter-spacing: 1px;
+}
+
+.input-group input, .input-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    font-family: Arial, sans-serif;
+    outline: none;
+    transition: border 0.3s;
+}
+
+.input-group input:focus, .input-group textarea:focus {
+    border-color: black;
+}
+
+/* --- ESTILOS SOBRE NOSOTROS --- */
+.contenido-texto {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.dato-fundacion {
+    display: inline-block;
+    border: 1px solid black;
+    padding: 5px 15px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 30px;
+}
+
+.contenido-texto p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: #444;
+    margin-bottom: 20px;
+}
+
+.proyecto-academico {
+    background-color: white; /* Blanco */
+    padding: 60px 20px;
+}
+
+.contenedor-proyecto {
+    display: flex;
+    max-width: 1000px;
+    margin: 0 auto;
+    gap: 50px;
+    align-items: center;
+}
+
+.info-colegio {
+    flex: 1;
+    text-align: right;
+    padding-right: 20px;
+    border-right: 1px solid #ccc;
+}
+
+.info-colegio h3 {
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    color: #888;
+    margin-bottom: 5px;
+}
+
+.info-colegio h4 {
+    font-family: 'Times New Roman', serif;
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+}
+
+.info-colegio p {
+    font-size: 0.95rem;
+    color: #555;
+    margin-bottom: 20px;
+}
+
+.logo-colegio {
+    width: 100px;
+    height: auto;
+    opacity: 0.9;
+}
+
+.info-desarrolladoras {
+    flex: 1;
+    text-align: left;
+    padding-left: 20px;
+}
+
+.info-desarrolladoras h3 {
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    color: #888;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+}
+
+.lista-autores {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.autor {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background-color: white;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    border: 1px solid #eee;
+}
+
+.icono-usuario {
+    font-size: 1.5rem;
+}
+
+.datos h5 {
+    font-size: 1rem;
+    margin-bottom: 2px;
+    color: #000;
+}
+
+.grado {
+    font-size: 0.8rem;
+    color: #666;
+    text-transform: uppercase;
+    font-weight: bold;
+}
+
+/* --- FOOTER --- */
+.footer {
+    background-color: black;
+    color: white;
+    text-align: center;
+    padding: 30px 20px;
+    position: relative;
+    z-index: 10;
+    width: 100%;
+}
+
+.footer p {
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    opacity: 0.7;
+}
+
+/* --- MÓVIL  --- */
+@media (max-width: 768px) {
+
+    .menu {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        margin-top: 15px;
+        margin-bottom: 10px;
+    }
+    .menu a {
+        font-size: 14px;
+        font-weight: bold;
+    }
+
+    /* Header */
+    .header { padding: 20px; }
+    .logo { font-size: 2.5rem; }
+
+    /* Banners */
+    .banner h1 { font-size: 2rem; }
+    .banner-html { height: 350px; }
+    .texto-flotante { width: 90%; padding: 20px; }
+    .off { font-size: 2.5rem; }
+    
+    /* Productos */
+    .banner-triple { flex-direction: column; height: auto; }
+    .banner-item { height: 250px; }
+
+    /* Contacto */
+    .contacto-wrapper, .datos-contacto, .form-wrapper { flex-direction: column; }
+    .info-texto { padding: 30px; text-align: center; }
+    .mapa-container { height: 300px; }
+    .datos-contacto { gap: 40px; }
+    .form-image { display: none; }
+    .form-content { padding: 30px; width: 100%; }
+
+    /* Sobre Nosotros */
+    .contenedor-proyecto { flex-direction: column; text-align: center; }
+    .info-colegio { text-align: center; border-right: none; border-bottom: 1px solid #ccc; padding-right: 0; padding-bottom: 30px; }
+    .info-desarrolladoras { padding-left: 0; width: 100%; text-align: center; }
+    .autor { justify-content: center; text-align: left; }
+}
